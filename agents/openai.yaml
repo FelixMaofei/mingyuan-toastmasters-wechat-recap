@@ -1,0 +1,4 @@
+interface:
+  display_name: "Super AI Lab例会推文交付"
+  short_description: "为在场与未到场读者写真实、温暖、有价值的例会推文"
+  default_prompt: "Use $mingyuan-toastmasters-wechat-recap to create a fact-checked Super AI Lab recap that gives participants a gift of being seen and gives absent readers useful value from the meeting."

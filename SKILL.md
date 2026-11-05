@@ -78,7 +78,7 @@ If the request is ambiguous, stay in `routine_timeline`. Do not ask Felix to cho
 - Use presentations or PDF capabilities only when a PPTX/PDF must be rendered or extracted. Do not regenerate an existing usable agenda or run-deck.
 - For audio/video sources, reuse an existing reliable transcript first. If none exists, obtain text through a currently available, user-approved transcription method; do not assume a removed transcription skill is available or start a new paid API path without authorization.
 - Use `$gzh-design` only after `04-文章/final.md` is fact-checked and Felix approves layout. Layout must not silently rewrite visible text, facts, names, quotations, captions, or image order.
-- Use `$wechat-draft-delivery` only when the current request explicitly authorizes creating or updating a公众号草稿.
+- Use `$wechat-draft-delivery` only with explicit authorization to create or update a公众号草稿. Authorization already given in this task remains valid for the same account, article, and scope unless withdrawn or superseded; do not request it again merely because the conversation continues. Draft authorization does not authorize publication.
 - Use `$article-visual-support` only when a cover, diagram, or quote card genuinely helps. Real event photos remain the default evidence.
 - Do not default to concept-essay, parable, or story-opening skills for a routine recap. Their requirements for one central point, tension, or reader action do not apply here.
 

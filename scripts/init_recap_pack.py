@@ -110,7 +110,8 @@ def templates(issue: str, date: str, theme: str, club_name: str = "Super AI Lab"
         ),
         "05-排版输出/layout-qa.md": (
             "# 排版 QA\n\n"
-            "- [ ] 可见文字与冻结稿逐字一致\n- [ ] 公众号 HTML 校验 0 ERROR / 0 标点 WARNING\n"
+            "- [ ] 可见文字（含原标点）与冻结稿逐字一致\n"
+            "- [ ] 公众号 HTML 校验 0 ERROR；仅原文已有且逐字比对通过的标点 WARNING 可保留并在交付时说明，新增标点差异须修复，其他 WARNING 按 gzh-design 原规则处理\n"
             "- [ ] 开场、最高密度段、人物/照片段、结尾已逐段视觉检查\n"
             "- [ ] 桌面与 390px 手机宽度通过\n- [ ] 全部正文图片实际加载\n"
             "- [ ] HTML 合规与审美质量已分别记录\n- [ ] 如进入草稿箱，压缩 HTML 目标不超过 18500 字符\n\n"

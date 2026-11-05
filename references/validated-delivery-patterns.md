@@ -136,7 +136,7 @@ Generic placeholder component boards are weaker evidence than actual article sam
 ### Gate 4 — Full layout ready
 
 - source and HTML visible text match exactly;
-- `gzh-design` validation has zero errors and zero punctuation warnings;
+- `gzh-design` validation has zero errors. In strict content-preserving layout, preserve original punctuation: only source-existing punctuation warnings confirmed by a passing visible-text comparison may remain, and report them at handoff. Fix newly introduced punctuation differences and handle other warnings under the normal `gzh-design` rules;
 - image order and captions match the frozen article;
 - desktop and 390px mobile QA pass;
 - opening, dense section, people/photo section, and ending are inspected;
@@ -144,7 +144,7 @@ Generic placeholder component boards are weaker evidence than actual article sam
 
 ### Gate 5 — Draft ready
 
-- explicit draft authorization exists in the current request;
+- explicit draft authorization exists in this task and still covers the same account, article, and scope; reuse it unless withdrawn or superseded, without requiring the latest message to repeat it. Draft authorization does not authorize publication;
 - body-image upload preflight passes;
 - compact HTML is preferably at or below 18,500 characters;
 - all body images use the WeChat image host;

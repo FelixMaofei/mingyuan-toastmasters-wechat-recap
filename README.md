@@ -1,18 +1,33 @@
-# Super AI Lab 例会复盘推文 Skill
+# Super AI Lab 例会回顾推文 Skill
 
-从逐字稿、会单、角色名单、用户纠正和现场照片，整理真实、温暖的头马例会公众号复盘。默认按实际时间线写作，支持源仔观察口吻、照片整理、事实核对和本地交付。
+专为 **Super AI Lab头马俱乐部** 干事打造的例会回顾公众号推文写作技能，针对 WorkBuddy 等国产模型环境专门调优：
 
-## 安装提示词
+- **自动纠错人名与称谓**：内置俱乐部设定、对外统一称“干事”规范，以及常驻伙伴语音转写同音错字表（自动把“要糖”纠回“耀棠”、“中医”纠回“宗一”、“欧盛”纠回“鸥声/Ocean”等）。
+- **自动切掉现场过场废话**：把投屏、调麦、催时间等过渡碎话和半截口语病句洗干净，不写出没头没尾的流水账。
+- **对齐第 252 期满意稿质感**：内置第 252 期《AI 磨稿实战：从能讲到能赢》全文标杆与各环节写作配方，直出带 `01~09` 画面感副标题和 `[配图：图注]` 留位的推文稿。
 
-请从 https://github.com/FelixMaofei/mingyuan-toastmasters-wechat-recap 安装仓库根目录的 Skill，名称为 mingyuan-toastmasters-wechat-recap，安装到当前工具支持的 Skills 目录；若已安装同源版本则更新，并确认安装成功。
+只负责生成和打磨推文稿（及可选的现场选图建议），不会自动登录、上传或群发公众号。
 
-## 使用
+---
 
-安装后告诉 AI：“用 mingyuan-toastmasters-wechat-recap，根据这些逐字稿、会单和照片写本期例会复盘推文。”
+## 一分钟安装或更新（WorkBuddy / Claude Code / Codex 通用）
 
-- 初始化文稿目录脚本使用 Python 3。
-- 照片清单和联系表脚本需要 Pillow：`python3 -m pip install Pillow`。
-- 脚本路径相对于本 Skill 安装目录。
-- 请提供本期真实资料和需要的宣传尾图；仓库不包含会员资料、会议照片或宣传图片。
-- 俱乐部默认名称为 Super AI Lab，历史名称和其他俱乐部请在任务中指定。
-- 公众号排版、草稿投递依赖另行安装的相应 Skill；本 Skill 不自动发布或群发。
+把下面这句话直接发给支持 Skill 的 AI 助手（如 WorkBuddy）：
+
+> 请从 https://github.com/FelixMaofei/mingyuan-toastmasters-wechat-recap 安装仓库根目录的 `mingyuan-toastmasters-wechat-recap` Skill 到当前工具支持的 Skills 目录；若已装同名版本，请覆盖更新。
+
+离线安装：在 GitHub 点 **Code → Download ZIP**（或使用分享压缩包），解压后把含有 `SKILL.md` 的 `mingyuan-toastmasters-wechat-recap` 文件夹放进工具的 Skills 目录（例如 WorkBuddy 为 `~/.workbuddy/skills/mingyuan-toastmasters-wechat-recap`），新开一个对话即可生效。
+
+---
+
+## 平时怎么用
+
+把当期的 **① 会单（图片或文字）**、**② 会议录音逐字稿**、**③ 最佳投票获奖名单（或几句现场补充，比如谁临时顶替了谁、有没有新会员授牌/庆生）** 一起发给助手，说：
+
+> 请用例会回顾推文 Skill 写第 XXX 期例会回顾。
+
+### 实用小贴士
+
+1. **逐字稿没录全也没关系**：如果只录了上半场或漏了颁奖名单，直接告诉助手缺哪段，助手会先问你补几句关键信息，或者在稿子里标出 `【待确认】` 方便你填，不会瞎编。
+2. **顺手连照片一起挑（可选）**：如果把当晚原图文件夹也一并给助手，它会按时间线帮你挑 6~8 张表情自然、体面的照片，并提醒哪些二维码或会议聊天栏需要裁掉。
+3. **写完一键排成公众号版式**：正文改满意后，如果还装了 `toastmasters-wechat-layout`（头马公众号推文排版 Skill），把定稿和挑好的照片交给它，就能生成一键复制带图贴进公众号后台的手机预览页。

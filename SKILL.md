@@ -1,209 +1,151 @@
 ---
 name: mingyuan-toastmasters-wechat-recap
-description: Create evidence-backed Super AI Lab Toastmasters WeChat meeting recaps and local publishing packages from transcripts, agendas, run-decks, role lists, user corrections, group notes, and real event photos. Use when Felix asks to 写Super AI Lab例会推文、公众号复盘、逐字稿加会单加照片做推文、校准人物和实际流程，或生成带图发布包. Routine meetings default to a chronological recap that shows what happened, what people shared, and what was specifically observed. Use a feature-story structure only when Felix explicitly asks for a 深度特稿、人物故事、单一观点文章或故事化写法. Never writes to Notion and never publishes or mass-sends.
+description: 为 Super AI Lab头马俱乐部（原明源云 AI Lab）撰写例会回顾公众号推文。接收会单、会议逐字稿、投票获奖名单、补充说明及可选现场照片，先完成语音转写人名纠错与现场过场废话清洗，再按第252期满意标杆的章节节奏与分环节写法输出干净、有画面、有人味的推文正文与配图留位。用于“写例会回顾”“写Super AI Lab推文”“会单加逐字稿出公众号推文”“改例会复盘稿”等请求；只生成推文稿与本地配图建议，不自动上传或发布公众号。
 ---
 
-# Super AI Lab Toastmasters WeChat Recap
+# Super AI Lab 例会回顾推文写作
 
-脚本默认生成新名称材料。明确补做历史材料时，通过 `--club-name "明源云 AI Lab"` 指定当时名称；保留历史成品。
+把一场两小时例会的会单、逐字稿和现场记录，写成一篇**在场伙伴觉得被认真看见、没到场的读者也能读进故事并带走干货**的公众号回顾推文。
 
-新生成材料使用 Super AI Lab头马俱乐部；“明源云”仍作为旧称识别。历史期次、访谈原话、已确认原件和既有成果保留当时名称。地点、入会条件、会费与届次不随改名推定；冲突字段按本次确认填写。
+默认采用**常规时间线回顾写法**（以第 252 期满意稿为标杆）：顺着当晚真实发生的顺序推进，重头戏写透画面与方法，过渡环节干净利落，零脚本依赖也能一次直出成稿。
 
-把散落的例会证据整理成真实、具体、温暖的公众号回顾。常规例会以**实际时间线**为文章骨架，同时服务两类同等重要的读者：让在场伙伴收到一份“被看见的礼物”，也让没到场的会员、嘉宾及对 AI、表达、内容创作感兴趣的职场人从中获得价值、看见俱乐部的优秀。事实永远先于文采，现场实际永远先于会单计划，Felix 当前明确要求永远先于历史范例和旧写作习惯。
+## 必读参考（按需加载）
 
-## Non-Negotiable Boundaries
+1. **每次动笔前必读**：[references/club-profile-and-names.md](references/club-profile-and-names.md) —— 俱乐部定位、对外统一称“干事”规范、常驻伙伴语音转写同音错字对照表、固定收尾落款。
+2. **下笔写正文前必读**：[references/benchmark-252.md](references/benchmark-252.md) —— 第 252 期满意标杆全文、语感尺度与“翻车稿 vs 合格稿”逐段对比。
+3. **仅当用户提供了现场照片文件夹时读取**：[references/photo-selection.md](references/photo-selection.md) —— 现场照片挑选、隐私裁切与图注规范。
+4. **仅当用户明确要求“源仔口吻 / 源仔观察”时读取**：[references/source-zai-mode.md](references/source-zai-mode.md) —— 俱乐部 AI 观察员“源仔”视角补充规则（未点名时绝不启用）。
 
-- Treat Felix's current corrections as authoritative for the current issue. Record them in the package; do not hard-code them as permanent club facts.
-- Use Notion sources read-only. Never edit, move, annotate, or create a Notion page without separate explicit approval.
-- Distinguish **planned** agenda/PPT content from **observed actual execution**. Do not claim that a planned role or sequence happened without transcript, photo, screen, or direct correction evidence.
-- Never identify a person from facial appearance alone. Publish a name only when the evidence is strong enough; otherwise use a role or an anonymous description.
-- A wrong person name, role, quotation owner, speech title, award, or named photo mapping is a blocking error, not a minor copy defect. Resolve it from the current issue's evidence and corrections; if it remains uncertain, anonymize, use the role, omit it, or ask Felix once.
-- Preserve original photos. Crop, compress, blur, and rename only copies in `03-图片处理/upload-ready/`.
-- Public recap photos must present people with dignity. Reject unflattering, awkward, embarrassing, privacy-risky, or weak images even when they would improve one-person-per-photo coverage. Do not force a photo match for every person or paragraph.
-- The public recap is primarily appreciative and positive. It is not the AI general-evaluation report: do not expose a long list of weaknesses or turn improvement feedback into the main public portrait of a member.
-- Stop at local Markdown unless Felix approves layout. Stop at a verified draft unless Felix explicitly requests a separate publishing action; this skill never publishes or mass-sends.
+---
 
-Read `references/evidence-and-artifacts.md` before reconciling sources. Read `references/photo-workflow.md` before mapping, selecting, or processing photos. Read `references/writing-and-publication-rubric.md` before drafting and reviewing the article. Read `references/validated-delivery-patterns.md` before freezing copy, designing the layout, or preparing a draft.
+## 第一步：先洗脏数据、对齐事实（动笔前必做）
 
-## Default Club Publicity Footer
+收到素材后不要立刻往下写正文，先把下面 4 件事核清：
 
-When the user supplies a current club publicity image, append it once after the recap body unless instructed otherwise. Preserve its wording, QR code, and full composition. Use the image path supplied for the current project; no publicity image is bundled with this skill. If no image is available, omit it or ask the user for one. Honor the user’s placement instructions for supporting reports or appendices. This default does not authorize uploading or publishing.
+1. **会单只代表计划，逐字稿与用户补充才代表现场实际。**
+   - 用会单锁定当期期次、日期、主题、今日一词、会议亮点、演讲题目与标准人名写法；
+   - 用逐字稿、现场照片和用户说明确认**谁真正上了台、顺序有没有变、有没有临时补位或新增环节**（例如第 252 期会单印着望舒评《租金》、范范拍照，现场实际是毛斐临时补位点评、Kevin 帮忙拍照，正文必须按现场实际写）。
+   - 会单上列了但逐字稿和现场记录里没出现的角色，不硬写“某某完成了某环节”。
+2. **强制校对人名与俱乐部称谓。**
+   - 对照当期会单和 [references/club-profile-and-names.md](references/club-profile-and-names.md)，把逐字稿里的同音错字一次性洗干净（如 `要糖 → 耀棠`、`中医/宗依 → 宗一`、`欧盛/欧喜 → 鸥声 或 Ocean（按当期会单写法）`、`初熏/储勋 → 褚勋`、`毛飞 → 毛斐`）。
+   - **对外推文一律称“干事”**（如“俱乐部干事”“干事团队”），**严禁出现“官员”二字**（即使会单侧栏印着“现任官员团队”，推文里也写“干事”）。
+   - 无法确认姓名的新来宾或线上发言人，用身份/角色自然带过（如“一位做海外销售的嘉宾”），绝不瞎猜人名。
+3. **正面、体面、不写成公开挑刺单。**
+   - 推文是送给上台伙伴的礼物，重点写每个人真实分享了什么、尝试了什么、哪一处让人记住。
+   - 点评环节只保留**有画面感的肯定**和 **1~2 条具体可练、表达温和的改法**，不罗列缺点清单（详细挑错属于内部复盘报告，不进公开推文）。
+4. **缺资料先问清或明标，绝不脑补。**
+   - 如果逐字稿只录了半场、缺最佳获奖名单、或关键演讲人对不上号：正在对话中时，**一次性列出不超过 3 个关键缺口请用户补充**后再出定稿；用户要求“先直接出一版”时，在正文中用 `【待确认：此处缺下半场获奖名单】` 醒目标出，绝不编造细节。
 
-## Dual-Audience Contract
+---
 
-Treat both audiences as first-class; never demote one to a secondary afterthought.
+## 第二步：切掉现场杂音、洗净口语病句
 
-1. **People who were there:** give them a gift of being accurately and generously seen. Retain their real contribution, attempt, expression, support, or memorable detail. Positive does not mean generic praise, and being seen does not require equal word counts or invented meaning.
-2. **People who were not there:** help members and guests reconstruct the room; help unfamiliar readers learn something useful from the workshop, speeches, impromptu answers, feedback, and interactions. Show the club's quality through specific people and content, not self-congratulatory claims.
+语音转写逐字稿里 70% 是现场过渡碎话。动笔时执行以下清洗铁律：
 
-Use **person/contribution → specific content or scene → value a reader can take away** whenever the evidence supports all three. A paragraph may serve one audience more strongly, but the article as a whole must serve both.
+### 五类必须整段删掉的杂音
+1. **设备与投屏操作**：如“能听到我声音吗”“帮我把 PPT 投出来”“题目太长记不住翻回上一页”“麦克风没电了”。
+2. **计时与催场客套**：如“时间差不多了我就快点讲”“不好意思超时了”（除非本身是全场大笑的趣味包袱）。
+3. **空洞寒暄与自我铺垫**：如“今天非常荣幸站在这里”“我也没怎么准备，就随便聊聊”。
+4. **没头没尾的内部指代**：后文点评提到某道即兴题或某个梗时，如果前文没写过，**必须在本句用半句话自然补齐背景**，不能让没到场的读者猜谜。
+5. **半截口语病句原封不动塞进引号**：严禁把带有“就是说……然后导致有时候我们……”的口水话直接加引号。**只有短促有力、有画面、有性格的金句或原话才进引号**；其余内容由作者提炼成干净利落的书面叙述，保留原意，帮说话人理顺句子。
 
-This contract does not require a single thesis, protagonist, dramatic hook, or recruitment CTA. A routine recap may remain chronological while still making the people and reader value clear.
+### 真实翻车反例 vs 合格写法（必看）
 
-## Source仔 Observation Mode
+> ❌ **翻车写法（抄入投屏杂音、口语病句进引号、没交代考拉抽到什么题、句式干瘪）：**
+> 即兴点评由线上的褚勋做。他开场先请宗一把题目投出来，理由很实在：「题目太长了……导致有时候我们记不住这个题目」。评考拉那一题时他给了个具体改法：介绍神秘嘉宾可以模仿颁奖式的排比，把神秘感拉满，最后一下再揭晓。
+>
+> ✅ **合格写法（删掉投屏废话、补足题目背景、句号加粗领起、落到可练动作）：**
+> **褚勋评即兴。** 他在线上逐题拆解大家的临场反应。聊到考拉抽到的「介绍神秘嘉宾」挑战卡时，他给了一个立竿见影的改法：先借颁奖词式的排比一层层垫高悬念，把胃口吊足，最后一刻再亮出名字。
 
-Enable this mode when Felix explicitly asks for `源仔`, `源仔观察`, an AI-observer voice, or the current issue package confirms that voice.
+---
 
-- Source仔 is the club's AI observer,推文记者, and “第 N+1 位会员”: warm, curious, lightly playful, and genuinely fond of the people in the room.
-- Keep the factual timeline and real people in front. Source仔 may add a few brief first-person observations that name a specific contribution, explain why it was worth seeing, or use one natural AI/human contrast.
-- Praise must be evidence-backed: point to the method, detail, act of support, listening, courage, or expression that earned the praise. Do not add generic hype.
-- AI analogies are seasoning, not a quota. Do not invent sensor readings, heart rates, private thoughts, emotions, transformation, or technical claims merely to sound like AI.
-- Source仔 is not the protagonist or an omniscient judge. It must not erase members, reorganize a routine recap into drama, or turn people into “training data.”
-- A useful pattern is `现场事实 → 源仔具体看见 → AI/人类视角的一点亮光`, used only where it adds warmth or insight.
+## 第三步：按第 252 期标杆配方分环节成稿
 
-## Writing Mode Boundary
+除非用户明确要求写“深度特稿 / 单个人物故事 / 围绕单一观点写”，否则一律按**当晚实际流程**拆为 **导语 + `01`~`09` 编号章节**（实际几节按当晚环节自然增减，通常 7~9 节）：
 
-Every issue uses one of two modes:
+### 1. 标题与开篇导语（2 段，不编号）
+- **标题**：`# XXX期回顾 | 核心看点或主题`（如 `# 252期回顾 | AI 磨稿实战：从能讲到能赢`）。准确有看点，不喊口号。
+- **导语第 1 段**：从当天的日子、节日/节气、生活小场景，或现场抛出的一个好问题轻轻切入（2~3 句话）。
+- **导语第 2 段**：自然带出本期主题、今日一词、会单亮点栏或当晚的特别安排。随后可留第一张配图占位（如 `[配图：工作坊海报]`）。
 
-### `routine_timeline` — default
+### 2. 章节标题格式
+- 使用 `## 01 环节名｜一句话画面或结构副标题`，用具体意象代替套话：
+  - 好例子：`## 03 两场备稿｜一坛没买的酒，和两平米阳台`、`## 05 即兴｜从童年到老年，四道关于“想赢”的题`、`## 07 下半场｜不止故事，还有动作、气息、眼神和道具`
+  - 短环节（如庆生、合影）直接写 `## 06 庆生与合影`，**不硬凑副标题**。
 
-Use this for every ordinary Super AI Lab meeting recap unless Felix explicitly requests another form.
+### 3. 各环节具体写法配方
 
-- Follow the actual meeting order.
-- Show **what happened, what each person shared, and what was specifically observed**.
-- Let important contributors be concretely seen, while selecting details that also give absent and unfamiliar readers something worth learning or feeling.
-- Give key speeches and meaningful interactions enough detail; compress procedural transitions without rearranging them.
-- Do not search for one central proposition, protagonist, conflict, character arc, mechanism, emotional climax, meaning loop, or reader action.
-- A strong theme, an outstanding member, or a moving moment does not automatically justify story mode.
+- **开场与功能官（2~3 段快写）**：
+  不抄头马规则说明书。合并交代规则介绍、会长致辞（自然带出俱乐部定位或超新星计划等当晚实际提到的信息）、总主持开场、时间官与哼哈/语法/语言美化官宣言。**每人只抓一个有辨识度的切面或一句俏皮原话**（如老友回归新场地的自嘲、时间官亮三色牌的“狠话”、语言美化官拆解今日一词的典故）。
 
-### `feature_story` — explicit opt-in only
+- **嘉宾介绍（2~3 段群像）**：
+  第 1 段写主持人定的互动规则和她的示范回答；后面把发言嘉宾串联起来，每人 1~2 句话：**身份切面 + 最有记忆点的一句回答或期待**，写出聊天感，不列点名册。
 
-Use this only when Felix's current request clearly asks for a deep feature, one-person story, one-viewpoint article, brand story, or intentionally story-led writing. In this mode, one editorial angle may organize selected evidence, but facts, attribution, privacy, and current corrections still outrank narrative elegance.
+- **备稿演讲（重头戏，每篇 2~3 个自然段）**：
+  每篇以 **`姓名《题目》。`** 加粗起手。严禁用“他分享了关于亲情的故事，非常感人”糊弄过去！必须用三步还原故事弧线：
+  1. **开场切口或核心物件**（如“女儿是爸爸的酒坛子，她却一瓶也没买过”；“把房租摊到每平米，算出妈妈囤在阳台上的赠品占了两平米”）；
+  2. **关键冲突、生活画面或转折细节**（如急诊抢救后父亲失语、三姊妹握着手教认字；大学卖饮料时阿姨不要赠品袋、买柜子把妈妈的安全感像瓷器一样收进去）；
+  3. **收尾落点或金句**（讲者最后落下的那句核心体悟）。
+  每篇备稿结束后留一行配图占位：`[配图：某某备稿]`。
 
-If the request is ambiguous, stay in `routine_timeline`. Do not ask Felix to choose merely because a story angle is available.
+- **大咖工作坊 / 专题分享 / 辩论等特别环节（重头戏）**：
+  - **工作坊/长分享（30~45 分钟）**：先用一句话点明分量，随后**按逻辑拆成 3~5 个句号加粗短领句**（如 **`为什么讲。`** **`现场怎么用。`** **`怎么搭的。`** **`试出来的。`** **`怎么用，以及它替代不了什么。`**），把方法框架、现场演示案例和台下互动揉进去，让没来的人读完真能拿去用；结尾可用讲者的一句核心金句独立成段收束。
+  - **辩论/特殊工作坊（如双场辩论、主持挑战）**：先交代规则/辩题与阵容，再挑全场最精彩的 2~4 个交锋切口、现场练手片段与亮眼原话，不记回合流水账。
 
-## Companion Skill Routing
+- **即兴演讲（先总后分，一人一小段）**：
+  第 1 段写即兴主持人的出题设计（如按人生四阶段排题、主持人挑战卡）和今日一词互动。接着每位上台者独立成段，统一用 **`标签｜「题目」——姓名。`**（无分类标签时用 **`「题目」——姓名。`**）加粗起手，2~4 句话写清他的破题故事与收尾金句。
 
-- Use `$notion-official-api` only for stable read-only access when a source is in Notion and another connector is unavailable. Export or quote locally; do not write back.
-- Use presentations or PDF capabilities only when a PPTX/PDF must be rendered or extracted. Do not regenerate an existing usable agenda or run-deck.
-- For audio/video sources, reuse an existing reliable transcript first. If none exists, obtain text through a currently available, user-approved transcription method; do not assume a removed transcription skill is available or start a new paid API path without authorization.
-- Use `$gzh-design` only after `04-文章/final.md` is fact-checked and Felix approves layout. Layout must not silently rewrite visible text, facts, names, quotations, captions, or image order.
-- Use `$wechat-draft-delivery` only with explicit authorization to create or update a公众号草稿. Authorization already given in this task remains valid for the same account, article, and scope unless withdrawn or superseded; do not request it again merely because the conversation continues. Draft authorization does not authorize publication.
-- Use `$article-visual-support` only when a cover, diagram, or quote card genuinely helps. Real event photos remain the default evidence.
-- Do not default to concept-essay, parable, or story-opening skills for a routine recap. Their requirements for one central point, tension, or reader action do not apply here.
+- **庆生 / 新会员授牌等温暖仪式（有则必写，1~2 短段）**：
+  记录主持人的暖心原话和新会员加入的真实理由，写出具体动作细节（唱生日歌切蛋糕、全体排队上前握手拥抱、送上定制胸牌和印着名字的本子）。
 
-## Portable installation
+- **下半场点评与功能官报告（统一用句号加粗领起）**：
+  - **备稿个评**：**`考拉评范范。`** **`毛斐评唐唐。`** —— 写清点评者听出了什么结构章法（如凤头猪肚豹尾）、看到了哪些 **AI 看不见的舞台细节**（声音哽住、肢体动作、从容眼神），再带 1~2 条温和具体的练习建议（如三字一停顿、借道具还原场景）。
+  - **即兴点评**：**`耀棠评即兴。`** —— 先写对即兴主持题目或 PPT 用心的肯定与一条小建议，再用紧凑的几句话点过各位即兴讲者的亮眼处或具体改法。
+  - **功能官报告**：**`语言美化官和时间官报告。`**（按当期实际岗位写）—— 报出今日一词全场使用次数、谁用得最多，摘录 2~3 句全场真实金句；哼哈官与时间官用一两句话干净收束。
 
-Resolve all `./scripts/` paths below relative to this installed Skill directory. Felix refers to the original maintainer; when used by someone else, follow the current user’s corrections and approvals. Club names, publicity materials, and companion skills must be configured for the current project. Companion skills are optional external dependencies and are not bundled.
+- **真情分享（2~3 段）**：
+  点明主持人，挑 2~4 位第一次来的来宾、连来几次的朋友或刚入会的伙伴，写出他们**平时工作/用 AI 的真实痛点、为什么来、今晚哪一刻有收获**。
 
-## Workflow
+- **收尾（总点评 + 颁奖 + 闭幕 + 固定落款）**：
+  - **`总点评`** 加粗起手：若总点评用了巧妙的串联框架（如用大模型、MCP、skill、harness 比喻四支团队），用清爽的短列表完整保留；若无特殊框架，抓他对全场配合与关键人物的精炼看见，留一句点睛原话。
+  - **`颁奖`** 加粗起手：说明颁奖主持，**零差错报清所有最佳奖项得主**（最佳幕后、最佳台前、最佳主持、最佳即兴、最佳备稿、最佳点评等，以当期实际奖项为准），可带一句感谢拍照官或合影前的小互动。
+  - **`闭幕`** 加粗起手：会长或当晚主席的致谢与一句核心寄语。
+  - **固定尾声**：大合影留位后，固定收在：
+    ```markdown
+    [配图：大合影]
 
-### 1. Create or reuse the issue package
+    “我们每周三都在这里。”
+    Super AI Lab头马俱乐部 · 第XXX期例会回顾
 
-For a new issue, initialize the package:
+    [配图：俱乐部固定宣传尾图]
+    ```
 
-```bash
-python3 "./scripts/init_recap_pack.py" \
-  --issue 237 \
-  --date 2026-07-15 \
-  --theme "本期主题" \
-  --out-root "/absolute/path/to/output"
-```
+### 4. 配图占位规则
+- **未提供现场照片文件时**：在对应段落后单独空行写 `[配图：具体图注]`（如 `[配图：时间官 宗一 / 语言美化官 考拉]`、`[配图：新会员授牌-欢迎唐唐]`）。整篇留 6~10 处关键节点即可，不每段硬塞。
+- **提供了现场照片文件夹时**：读取 [references/photo-selection.md](references/photo-selection.md)，挑选 5~8 张体面清晰、无隐私风险的照片，使用 `![具体图注](实际相对路径)` 插入。
 
-The script refuses to overwrite a non-empty package. Use `--merge` only to add missing scaffold files without replacing human work.
+---
 
-Record every source in `00-输入清单/source-manifest.json`, including its location, availability, evidentiary use, and limits. Put Felix's current corrections in `00-输入清单/user-corrections.md`. Missing material is an explicit fact, not an invitation to invent.
+## 禁用 AI 套话黑名单
 
-### 2. Build the factual layer
+正文中（除直接引用台上发言人的原话外）**严禁出现**以下套话与句式：
 
-Before writing prose, complete:
+- **开场套话**：秋风送爽、夜幕降临、在这美好的周三夜晚、如约而至、拉开了帷幕、迎来了第 XXX 期
+- **空洞吹捧**：精彩纷呈、干货满满、掌声雷动、深入浅出、金句频出、思想的盛宴、碰撞出智慧的火花、引人入胜、发人深省
+- **硬拔高与说教**：“不是……而是……”对比拔高句、“不仅是一场例会，更是一次心灵的洗礼”、“这一晚我们终于明白……”、“让我们带着这份力量继续前行”
+- **生硬过渡词**：紧接着、随后登场的是、值得一提的是、不仅如此、总而言之
 
-- `02-事实与选题/meeting-facts.md` for stable meeting facts and conflicts;
-- `person-map.tsv` for names, aliases, actual roles, evidence, confidence, and public naming;
-- `actual-run-of-show.tsv` for planned versus observed sequence;
-- `source-ledger.tsv` for public claims, quotes, and details;
-- `unresolved.md` for uncertainty and its safe public treatment.
+---
 
-Resolve evidence claim by claim. Transcript, actual screen/photo evidence, and Felix's current correction prove execution; an agenda proves only the plan. Ask at most one concise blocking question when unresolved identity or privacy would materially alter the public article. Otherwise anonymize or omit and continue.
+## 第四步：出稿前 5 项硬自检与交付
 
-Before drafting, freeze the current issue's public names, aliases, roles, speech titles, award wording, and photo identity labels in the factual layer. After every name correction, scan the article, captions, alt text, cover text, filenames, and downstream visible outputs for stale aliases or old names.
+输出成稿前逐条自检，不合格先改完再交：
 
-### 3. Inventory, map, and process photos
-
-Generate a reproducible inventory and contact sheet without identity inference:
-
-```bash
-python3 "./scripts/build_photo_manifest.py" \
-  "/absolute/path/to/raw-photos" \
-  --output-dir "/absolute/path/to/package/03-图片处理" \
-  --prefix "237"
-```
-
-Select 5–8 non-redundant images when the material supports them. In routine mode, each image should help the reader see a real point in the timeline: the room/opening, a key sharing, an interaction or feedback moment, or the closing. Record its placement/evidence job, privacy risk, exact edit, output path, and cover use. Preserve originals and inspect processed copies at full resolution.
-
-### 4. Choose the writing mode and build the structure
-
-For a new package, write `02-事实与选题/structure-plan.md`.
-
-For `routine_timeline`, record:
-
-- `writing_mode: routine_timeline`;
-- the actual sequence of sections;
-- which major speeches/interactions need fuller treatment;
-- which procedural segments can be brief;
-- the facts, shares, and observations worth retaining;
-- how the article gives present participants a concrete moment of being seen;
-- what absent or unfamiliar readers can take away from the major sections;
-- privacy omissions and uncertain material;
-- a plain, truthful title direction.
-
-Do not create angle candidates or a one-sentence proposition for routine mode. Existing older packages may retain `angle-candidates.md` and `selected-angle.md`; use them only as historical files or record the current mode there rather than creating duplicate content.
-
-For `feature_story`, record the explicit Felix instruction that triggered it, then document the chosen angle, supporting evidence, and omissions. A feature angle must never be inferred merely because one seems attractive.
-
-### 5. Draft along the actual meeting timeline
-
-Write `04-文章/draft-v1.md` from the actual run-of-show, source ledger, and structure plan.
-
-For `routine_timeline`:
-
-1. A direct opening with date, issue, theme, and a light description of the room is valid. Do not force a tense scene or a quotation opening.
-2. Follow actual order. A normal sequence is opening roles → guest/new-member welcome → prepared speeches → table topics → evaluations and function reports → general evaluation/sharing → awards and closing.
-3. Use **fact → sharing → observation** as the paragraph unit:
-   - fact: who did what in which segment;
-   - sharing: what the person actually said, illustrated, or chose;
-   - observation: a concrete, evidence-backed detail worth remembering.
-   When appropriate, extend this to **person/contribution → specific sharing → reader value**. Do not remove the person in order to extract a generic lesson, and do not mention a person without showing what was worth seeing.
-4. For every major speech, normally include the title, what it talked about, and one memorable detail or expression. Do not replace content with generic praise.
-5. Attribute evaluations to the evaluator. A live evaluation or AI report is a feedback source, not a factual ruling on the speech. Before adopting its judgment as the article's own observation, return to the original speech and independently verify it. If the speech contradicts the evaluation, the original speech controls.
-6. End where the meeting ended—with sharing, awards, thanks, a verified quotation, a group photo, or the club signature. Do not force a lesson, call to action, recruitment invitation, or emotional elevation.
-
-Positive and warm means seeing specific people clearly: what they tried, what they shared, what others remembered, and how people supported the meeting. It does not mean adding praise adjectives or interpreting ordinary actions as inner transformation. Keep detailed criticism in the general-evaluation artifact; in the public recap, include an improvement point only when it is essential, attributed, gentle, and does not overwhelm the person's contribution.
-
-For `feature_story`, follow the explicitly approved angle while preserving attribution, chronology where relevant, and privacy. Do not silently switch a routine draft into feature mode during revision.
-
-### 6. Run three review gates
-
-Document the review in `04-文章/critic-report.md`:
-
-1. **Blocking facts and attribution:** every public name, role, quote, sequence, number, speech title, award, caption, and named photo mapping is traceable; planned and actual are not conflated; evaluator judgments are not repeated as facts without checking the original speech. Any unresolved identity, wrong-name residue, or person/photo mismatch blocks handoff.
-2. **Dual audience and human quality:** in routine mode, the timeline is easy to follow; important contributors receive a concrete moment of being seen; absent and unfamiliar readers receive useful content rather than internal roll call; observations are positive, specific, and evidence-backed; public criticism does not dominate; no protagonist, story arc, central thesis, mechanism, or elevation has been forced. In feature mode, the explicitly requested angle is supported without distorting the meeting.
-3. **Public and portrait safety:** visitor anonymity, vulnerable material, flattering and dignified portrayal, screens/QR/browser information, captions, title, digest, address, date, and any invitation are safe and current. Do not use an ugly or embarrassing photo merely to fill a coverage slot.
-
-Revise into `04-文章/final.md`. Status remains `正文待审` until Felix approves the copy and selected photos. Once approved, freeze visible text in `04-文章/layout-input.md`; downstream layout work must not silently rewrite it.
-
-### 7. Layout and optional draft delivery
-
-After copy approval, write `05-排版输出/layout-brief.md` before invoking `$gzh-design`. Keep layout quality and WeChat compatibility as separate gates:
-
-1. approve a written direction or real-content samples when the direction is new;
-2. verify visible-text identity, captions, image references, and HTML validation;
-3. inspect desktop and 390px mobile views at the opening, densest section, people/photo section, and ending, and confirm every image loads.
-
-Use restrained editorial rhythm: warm or white reading space, hierarchical brand colors, documentary photos without decorative frames, and few strong visual anchors. A technically valid layout is not automatically visually strong.
-
-Only after explicit authorization may `$wechat-draft-delivery` upload images or create/update a draft. Require body-image preflight, compact-HTML checks, and remote draft readback. A verified draft is still not publication.
-
-## Completion Contract
-
-A complete local recap delivery includes:
-
-- source manifest, user corrections, factual ledger, person map, actual run-of-show, and unresolved list;
-- a writing-mode/structure plan; older packages may use their existing angle files as the compatibility location;
-- photo inventory, verified mapping, selection, privacy review, and reproducible processing record when photos are included;
-- draft, critic report, and final Markdown;
-- frozen layout input, layout brief, visible-text check, desktop/mobile visual QA, and image-load result only when layout is authorized;
-- upload map, compact-HTML preflight, draft record, and remote verification only when draft delivery is authorized;
-- `QA.md` and `HANDOFF.md` with verified state, remaining uncertainty, and the next approval.
-
-Do not report “complete” merely because prose exists. At the authorized boundary, completion means the public facts are traceable, actual sequence is clear, major sharing is accurately presented, observations are concrete and humane, privacy is safe, and no downstream state is overstated.
+1. **人名与职务零错字**：对照当期会单与同音错字表查完一遍（无“要糖/中医/欧盛/初熏”等转写错字，全文无“官员”二字）。
+2. **奖项、题目、今日一词零错配**：备稿题目带《》，即兴题目带「」，获奖名单与投票/颁奖记录完全一致。
+3. **无现场废话与烂引语**：无投屏、调麦、催时间过场话；引号里没有半截口语病句；每段点评提到的题目或背景，没到场的读者都能直接看懂。
+4. **段落舒适好读**：一段只讲一个主要意思，句式长短有呼吸感，全篇使用规范中文引号 `“”`，无禁用 AI 套话。
+5. **诚实标注状态与下游衔接**：
+   - 正文前或文末附上 **2 个备选标题** 和 **1 条 60 字以内的公众号摘要** 供干事挑用；
+   - 如有未确认信息，单独列出 `待确认项` 清单；
+   - 明确说明当前状态为“推文稿已生成（待审校 / 待配图排版）”，绝不声称已上传或已发布。若用户需要一键排成公众号版式，提示可将定稿与配图交给 `toastmasters-wechat-layout` 处理。

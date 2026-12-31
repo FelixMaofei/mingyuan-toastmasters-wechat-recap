@@ -1,4 +1,4 @@
 interface:
   display_name: "Super AI Lab 例会回顾推文"
-  short_description: "会单+逐字稿直出第252期水准的俱乐部例会回顾推文"
-  default_prompt: "请用 mingyuan-toastmasters-wechat-recap，结合这期会单、逐字稿和获奖名单，先校对人名并清洗口语杂音，再按第252期回顾的章节节奏写出公众号推文初稿。"
+  short_description: "会单+逐字稿+投票表直出推文稿与一键复制到公众号HTML（内置俱乐部尾图）"
+  default_prompt: "请用 mingyuan-toastmasters-wechat-recap，结合这期会单、逐字稿和投票结果，先校对人名与获奖名单、清洗口语杂音，写出第252期水准的例会回顾推文，并生成一键复制到公众号的预览HTML。"

@@ -16,8 +16,12 @@ from typing import Any
 
 try:
     from PIL import Image, ImageDraw, ImageFont, ImageOps
-except ImportError as exc:  # pragma: no cover - dependency failure path
-    raise SystemExit("Pillow is required: install or use the bundled workspace Python runtime.") from exc
+except ImportError:  # pragma: no cover - dependency failure path
+    print(json.dumps({
+        "status": "skipped_no_pillow",
+        "message": "当前 Python 环境未安装 Pillow，跳过缩略图总表生成；请直接按原图文件名与拍摄时间查看挑图即可。"
+    }, ensure_ascii=False))
+    raise SystemExit(0)
 
 
 SUPPORTED_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".bmp", ".tif", ".tiff"}
